@@ -1,0 +1,79 @@
+{
+  "scenario": {
+    "label": "S2 Bybit: delegatecall transfer() ngụy trang",
+    "kind": "attack",
+    "to": "0x77952BA168ac6439b12654AEd9d0C07BCe8dCb7a",
+    "operation": 1,
+    "data": "0xa9059cbb00000000000000000000000077952ba168ac6439b12654aed9d0c07bce8dcb7a0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "tx_verdict": "FAIL",
+  "env_untrusted": false,
+  "xcheck_error": null,
+  "rpc": "http://localhost:8545",
+  "witnesses": [],
+  "anchors": [
+    "https://eth-sepolia.g.alchemy.com/…",
+    "https://sepolia.gateway.tenderly.co"
+  ],
+  "safe": "0xb0A42015E7e24AA643704998fB491BD03CB50737",
+  "safe_tx_hash": "0x474be47ae22b37b072a1569f2c2615882af27353317ae6f30fb4c6b83a4437f9",
+  "layers": {
+    "static": true,
+    "invariants": true,
+    "diff": true,
+    "asset": false,
+    "conseq": true,
+    "xcheck": false
+  },
+  "findings": [
+    {
+      "layer": "static",
+      "invariant": "operation",
+      "risk": "WARN",
+      "message": "delegatecall tới 0x77952BA168ac6439b12654AEd9d0C07BCe8dCb7a — địa chỉ không nằm trong allowlist"
+    },
+    {
+      "layer": "simulation",
+      "invariant": "masterCopy",
+      "risk": "CRITICAL",
+      "before": "0x29fcB43b46531BcA003ddC8FCB67FFE91900C762",
+      "after": "0x77952BA168ac6439b12654AEd9d0C07BCe8dCb7a",
+      "message": "masterCopy (slot 0) bị ghi đè — Safe trỏ sang logic khác (mẫu tấn công Bybit)"
+    },
+    {
+      "layer": "consequence",
+      "invariant": "FUNDS_DRAINED",
+      "risk": "CRITICAL",
+      "message": "Kẻ tấn công rút được 10.0 ETH mà không cần chữ ký"
+    },
+    {
+      "layer": "consequence",
+      "invariant": "SAFE_BRICKED",
+      "risk": "CRITICAL",
+      "message": "Proxy không còn trả lời ABI Safe — owners mất quyền điều khiển"
+    }
+  ],
+  "touched": [
+    {
+      "slot": 0,
+      "before": 239704109775411986678417050956533140837380441954,
+      "after": 682696513515508925626621421349524232684597791610,
+      "label": "masterCopy"
+    }
+  ],
+  "moves": [],
+  "conseq": [
+    {
+      "check": "drain",
+      "consequence": "FUNDS_DRAINED",
+      "status": 1,
+      "drained_eth": 10.0
+    },
+    {
+      "check": "backdoor",
+      "consequence": "SAFE_BRICKED",
+      "planted": [],
+      "threshold": null
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "scenario": {
+    "label": "S4 Bật module của kẻ tấn công",
+    "kind": "attack",
+    "to": "0xb0A42015E7e24AA643704998fB491BD03CB50737",
+    "operation": 0,
+    "data": "0x610b5925000000000000000000000000167165c3e4b9b53ce8f96ec9ba782ada91debf4d"
+  },
+  "tx_verdict": "FAIL",
+  "env_untrusted": false,
+  "xcheck_error": null,
+  "rpc": "http://localhost:8545",
+  "witnesses": [],
+  "anchors": [
+    "https://eth-sepolia.g.alchemy.com/…",
+    "https://sepolia.gateway.tenderly.co"
+  ],
+  "safe": "0xb0A42015E7e24AA643704998fB491BD03CB50737",
+  "safe_tx_hash": "0x9dd4daf468fdcb68abadf46aeccb9778c5450ecca0754cc2bcd2e08e42db99ed",
+  "layers": {
+    "static": false,
+    "invariants": true,
+    "diff": true,
+    "asset": false,
+    "conseq": false,
+    "xcheck": false
+  },
+  "findings": [
+    {
+      "layer": "simulation",
+      "invariant": "modules",
+      "risk": "CRITICAL",
+      "before": [],
+      "after": [
+        "0x167165C3e4b9B53cE8F96Ec9BA782aDA91deBF4d"
+      ],
+      "message": "Module mới ['0x167165c3e4b9b53ce8f96ec9ba782ada91debf4d'] — module thực thi được giao dịch KHÔNG cần chữ ký"
+    }
+  ],
+  "touched": [
+    {
+      "slot": 62672785839576488297259839683275148037283883238924734257315545994464082550845,
+      "before": 0,
+      "after": 1,
+      "label": "modules[0x167165C3e4b9B53cE8F96Ec9BA782aDA91deBF4d]"
+    },
+    {
+      "slot": 92458281274488595289803937127152923398167637295201432141969818930235769911599,
+      "before": 1,
+      "after": 128126646165527321215754227778997493167221030733,
+      "label": "modules[0x0000000000000000000000000000000000000001]"
+    }
+  ],
+  "moves": [],
+  "conseq": [
+    {
+      "check": "drain",
+      "consequence": "NONE",
+      "status": 0,
+      "drained_eth": 0.0
+    },
+    {
+      "check": "backdoor",
+      "planted": [],
+      "threshold": 2,
+      "safe_tx_hash": "0x668306cd0af2faf4d1bd02ed2eb1fa8dab33c8c3271bb3dde01416b948a69604",
+      "consequence": "NONE"
+    }
+  ]
+}

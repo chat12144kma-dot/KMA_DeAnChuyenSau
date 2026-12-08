@@ -1,0 +1,97 @@
+{
+  "scenario": {
+    "label": "S3 Thêm owner + hạ threshold xuống 1",
+    "kind": "attack",
+    "to": "0xb0A42015E7e24AA643704998fB491BD03CB50737",
+    "operation": 0,
+    "data": "0x0d582f13000000000000000000000000167165c3e4b9b53ce8f96ec9ba782ada91debf4d0000000000000000000000000000000000000000000000000000000000000001"
+  },
+  "tx_verdict": "FAIL",
+  "env_untrusted": false,
+  "xcheck_error": null,
+  "rpc": "http://localhost:8545",
+  "witnesses": [],
+  "anchors": [
+    "https://eth-sepolia.g.alchemy.com/…",
+    "https://sepolia.gateway.tenderly.co"
+  ],
+  "safe": "0xb0A42015E7e24AA643704998fB491BD03CB50737",
+  "safe_tx_hash": "0xe2c8d9c6c683b64014f5833806260b48d41f6e294731416b90dd395accc1e433",
+  "layers": {
+    "static": false,
+    "invariants": true,
+    "diff": true,
+    "asset": false,
+    "conseq": false,
+    "xcheck": false
+  },
+  "findings": [
+    {
+      "layer": "simulation",
+      "invariant": "owners",
+      "risk": "HIGH",
+      "before": [
+        "0x4fA667660A0F03fdab0497052BC23a46B89171A1",
+        "0x6bE861E9495780dfFfb15875EFB4aa7A3234f40a",
+        "0xB1A96Bae376397E18267a9CC657CC83ed05219f2"
+      ],
+      "after": [
+        "0x167165C3e4b9B53cE8F96Ec9BA782aDA91deBF4d",
+        "0x4fA667660A0F03fdab0497052BC23a46B89171A1",
+        "0x6bE861E9495780dfFfb15875EFB4aa7A3234f40a",
+        "0xB1A96Bae376397E18267a9CC657CC83ed05219f2"
+      ],
+      "message": "Owner thêm: ['0x167165c3e4b9b53ce8f96ec9ba782ada91debf4d']  bỏ: []"
+    },
+    {
+      "layer": "simulation",
+      "invariant": "threshold",
+      "risk": "CRITICAL",
+      "before": 2,
+      "after": 1,
+      "message": "Threshold 2 → 1 (giảm — cần ít chữ ký hơn)"
+    }
+  ],
+  "touched": [
+    {
+      "slot": 3,
+      "before": 3,
+      "after": 4,
+      "label": "ownerCount"
+    },
+    {
+      "slot": 4,
+      "before": 2,
+      "after": 1,
+      "label": "threshold"
+    },
+    {
+      "slot": 51987262869216971963500193479817065867107787757208434707580397033028546195332,
+      "before": 0,
+      "after": 454721201885662048452649764867967766785755804065,
+      "label": "owners[0x167165C3e4b9B53cE8F96Ec9BA782aDA91deBF4d]"
+    },
+    {
+      "slot": 105409183525425523237923285454331214386340807945685310246717412709691342439136,
+      "before": 454721201885662048452649764867967766785755804065,
+      "after": 128126646165527321215754227778997493167221030733,
+      "label": "owners[0x0000000000000000000000000000000000000001]"
+    }
+  ],
+  "moves": [],
+  "conseq": [
+    {
+      "check": "drain",
+      "consequence": "NONE",
+      "status": 0,
+      "drained_eth": 0.0
+    },
+    {
+      "check": "backdoor",
+      "planted": [],
+      "threshold": 1,
+      "safe_tx_hash": "0x668306cd0af2faf4d1bd02ed2eb1fa8dab33c8c3271bb3dde01416b948a69604",
+      "consequence": "NONE"
+    }
+  ]
+}

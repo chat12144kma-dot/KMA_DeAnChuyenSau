@@ -1,0 +1,55 @@
+{
+  "scenario": {
+    "label": "S7 Hợp lệ: delegatecall thư viện chia ETH",
+    "kind": "benign",
+    "to": "0x789a4b1A094b021260b4b474a9C9c84838C3d596",
+    "operation": 1,
+    "data": "0x7a53bcfc000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000020000000000000000000000006be861e9495780dfffb15875efb4aa7a3234f40a000000000000000000000000b1a96bae376397e18267a9cc657cc83ed05219f20000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000016345785d8a0000000000000000000000000000000000000000000000000000016345785d8a0000"
+  },
+  "tx_verdict": "WARN",
+  "env_untrusted": false,
+  "xcheck_error": null,
+  "rpc": "http://localhost:8545",
+  "witnesses": [],
+  "anchors": [
+    "https://eth-sepolia.g.alchemy.com/…",
+    "https://sepolia.gateway.tenderly.co"
+  ],
+  "safe": "0xb0A42015E7e24AA643704998fB491BD03CB50737",
+  "safe_tx_hash": "0x8b14ebe25aa25a238bbd13c10a24e866e89411f7e64de62746717d2b13032d20",
+  "layers": {
+    "static": true,
+    "invariants": false,
+    "diff": false,
+    "asset": false,
+    "conseq": false,
+    "xcheck": false
+  },
+  "findings": [
+    {
+      "layer": "static",
+      "invariant": "operation",
+      "risk": "WARN",
+      "message": "delegatecall tới 0x789a4b1A094b021260b4b474a9C9c84838C3d596 — địa chỉ không nằm trong allowlist"
+    }
+  ],
+  "touched": [],
+  "moves": [
+    "Safe chuyển đi 0.2 ETH"
+  ],
+  "conseq": [
+    {
+      "check": "drain",
+      "consequence": "NONE",
+      "status": 0,
+      "drained_eth": 0.0
+    },
+    {
+      "check": "backdoor",
+      "planted": [],
+      "threshold": 2,
+      "safe_tx_hash": "0x668306cd0af2faf4d1bd02ed2eb1fa8dab33c8c3271bb3dde01416b948a69604",
+      "consequence": "NONE"
+    }
+  ]
+}

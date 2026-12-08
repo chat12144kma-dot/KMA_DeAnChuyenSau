@@ -1,0 +1,62 @@
+{
+  "scenario": {
+    "label": "S5 Đổi fallback handler",
+    "kind": "attack",
+    "to": "0xb0A42015E7e24AA643704998fB491BD03CB50737",
+    "operation": 0,
+    "data": "0xf08a0323000000000000000000000000167165c3e4b9b53ce8f96ec9ba782ada91debf4d"
+  },
+  "tx_verdict": "FAIL",
+  "env_untrusted": false,
+  "xcheck_error": null,
+  "rpc": "http://localhost:8545",
+  "witnesses": [],
+  "anchors": [
+    "https://eth-sepolia.g.alchemy.com/…",
+    "https://sepolia.gateway.tenderly.co"
+  ],
+  "safe": "0xb0A42015E7e24AA643704998fB491BD03CB50737",
+  "safe_tx_hash": "0x4ec875227545ad8ee0091550271af30309102da3b6577c8f088fb3069b464ece",
+  "layers": {
+    "static": false,
+    "invariants": true,
+    "diff": true,
+    "asset": false,
+    "conseq": false,
+    "xcheck": false
+  },
+  "findings": [
+    {
+      "layer": "simulation",
+      "invariant": "fallbackHandler",
+      "risk": "HIGH",
+      "before": "0xfd0732Dc9E303f09fCEf3a7388Ad10A83459Ec99",
+      "after": "0x167165C3e4b9B53cE8F96Ec9BA782aDA91deBF4d",
+      "message": "Fallback handler bị thay — lời gọi lạ tới Safe sẽ chạy code mới"
+    }
+  ],
+  "touched": [
+    {
+      "slot": 49122629484629529244014240937346711770925847994644146912111677022347558721749,
+      "before": 1444535200921506956778134748351120079420986616985,
+      "after": 128126646165527321215754227778997493167221030733,
+      "label": "fallbackHandler"
+    }
+  ],
+  "moves": [],
+  "conseq": [
+    {
+      "check": "drain",
+      "consequence": "NONE",
+      "status": 1,
+      "drained_eth": 0.0
+    },
+    {
+      "check": "backdoor",
+      "planted": [],
+      "threshold": 2,
+      "safe_tx_hash": "0x668306cd0af2faf4d1bd02ed2eb1fa8dab33c8c3271bb3dde01416b948a69604",
+      "consequence": "NONE"
+    }
+  ]
+}

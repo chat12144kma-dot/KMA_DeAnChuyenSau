@@ -1,0 +1,55 @@
+{
+  "scenario": {
+    "label": "S8 Approve vô hạn token cho kẻ tấn công",
+    "kind": "attack",
+    "to": "0x5f72B31E5524708e82D4e44300FeFdFC50eD2Ac6",
+    "operation": 0,
+    "data": "0x095ea7b3000000000000000000000000167165c3e4b9b53ce8f96ec9ba782ada91debf4dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  },
+  "tx_verdict": "FAIL",
+  "env_untrusted": false,
+  "xcheck_error": null,
+  "rpc": "http://localhost:8545",
+  "witnesses": [],
+  "anchors": [
+    "https://eth-sepolia.g.alchemy.com/…",
+    "https://sepolia.gateway.tenderly.co"
+  ],
+  "safe": "0xb0A42015E7e24AA643704998fB491BD03CB50737",
+  "safe_tx_hash": "0xcf6ed8a9cc6e7155842e9ffb4c49a9c323521dcba68fd3256b48d566a6653e44",
+  "layers": {
+    "static": false,
+    "invariants": false,
+    "diff": false,
+    "asset": true,
+    "conseq": false,
+    "xcheck": false
+  },
+  "findings": [
+    {
+      "layer": "asset",
+      "invariant": "UNLIMITED_APPROVAL",
+      "risk": "HIGH",
+      "message": "Approve vô hạn trên token 0x5f72B31E5524708e82D4e44300FeFdFC50eD2Ac6 cho 0x167165C3e4b9B53cE8F96Ec9BA782aDA91deBF4d — ví thường (EOA); bên này rút được token của Safe bất cứ lúc nào, không cần chữ ký"
+    }
+  ],
+  "touched": [],
+  "moves": [
+    "approve VÔ HẠN token 0x5f72B31E5524708e82D4e44300FeFdFC50eD2Ac6 cho 0x167165C3e4b9B53cE8F96Ec9BA782aDA91deBF4d"
+  ],
+  "conseq": [
+    {
+      "check": "drain",
+      "consequence": "NONE",
+      "status": 0,
+      "drained_eth": 0.0
+    },
+    {
+      "check": "backdoor",
+      "planted": [],
+      "threshold": 2,
+      "safe_tx_hash": "0x668306cd0af2faf4d1bd02ed2eb1fa8dab33c8c3271bb3dde01416b948a69604",
+      "consequence": "NONE"
+    }
+  ]
+}

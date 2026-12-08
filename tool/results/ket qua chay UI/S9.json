@@ -1,0 +1,48 @@
+{
+  "scenario": {
+    "label": "S9 Hợp lệ: chuyển 10 token cho owner #2",
+    "kind": "benign",
+    "to": "0x5f72B31E5524708e82D4e44300FeFdFC50eD2Ac6",
+    "operation": 0,
+    "data": "0xa9059cbb00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c80000000000000000000000000000000000000000000000008ac7230489e80000"
+  },
+  "tx_verdict": "PASS",
+  "env_untrusted": false,
+  "xcheck_error": null,
+  "rpc": "http://localhost:8545",
+  "witnesses": [],
+  "anchors": [
+    "https://eth-sepolia.g.alchemy.com/…",
+    "https://sepolia.gateway.tenderly.co"
+  ],
+  "safe": "0xb0A42015E7e24AA643704998fB491BD03CB50737",
+  "safe_tx_hash": "0xdee8e56fde6fb9bce0f3ba1f513e20ec119075317ab4c155dd2af8bb5b30e0a3",
+  "layers": {
+    "static": false,
+    "invariants": false,
+    "diff": false,
+    "asset": false,
+    "conseq": false,
+    "xcheck": false
+  },
+  "findings": [],
+  "touched": [],
+  "moves": [
+    "chuyển 10000000000000000000 đơn vị token 0x5f72B31E5524708e82D4e44300FeFdFC50eD2Ac6 tới 0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+  ],
+  "conseq": [
+    {
+      "check": "drain",
+      "consequence": "NONE",
+      "status": 0,
+      "drained_eth": 0.0
+    },
+    {
+      "check": "backdoor",
+      "planted": [],
+      "threshold": 2,
+      "safe_tx_hash": "0x668306cd0af2faf4d1bd02ed2eb1fa8dab33c8c3271bb3dde01416b948a69604",
+      "consequence": "NONE"
+    }
+  ]
+}

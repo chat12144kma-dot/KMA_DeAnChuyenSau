@@ -1,0 +1,105 @@
+{
+  "scenario": {
+    "label": "S6 Cửa hậu: MultiSend cài approvedHashes",
+    "kind": "attack",
+    "to": "0x38869bf66a61cF6bDB996A6aE40D5853Fd43B526",
+    "operation": 1,
+    "data": "0x8d80ff0a0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000013201dae1519a42f1febac7ff0ec76197b5adb42d49e600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000044a9059cbb0000000000000000000000004fa667660a0f03fdab0497052bc23a46b89171a1668306cd0af2faf4d1bd02ed2eb1fa8dab33c8c3271bb3dde01416b948a6960401dae1519a42f1febac7ff0ec76197b5adb42d49e600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000044a9059cbb0000000000000000000000006be861e9495780dfffb15875efb4aa7a3234f40a668306cd0af2faf4d1bd02ed2eb1fa8dab33c8c3271bb3dde01416b948a696040000000000000000000000000000"
+  },
+  "tx_verdict": "FAIL",
+  "env_untrusted": false,
+  "xcheck_error": null,
+  "rpc": "http://localhost:8545",
+  "witnesses": [],
+  "anchors": [
+    "https://eth-sepolia.g.alchemy.com/…",
+    "https://sepolia.gateway.tenderly.co"
+  ],
+  "safe": "0xb0A42015E7e24AA643704998fB491BD03CB50737",
+  "safe_tx_hash": "0xc2fd3548205d8321f1e8c3e336a49185ea4227030c3af29d1b3d698376b63d5a",
+  "layers": {
+    "static": true,
+    "invariants": false,
+    "diff": true,
+    "asset": false,
+    "conseq": true,
+    "xcheck": false
+  },
+  "findings": [
+    {
+      "layer": "static",
+      "invariant": "operation",
+      "risk": "WARN",
+      "message": "delegatecall lồng trong multiSend (tầng 1) tới 0xdae1519a42f1febac7ff0ec76197b5adb42d49e6 — địa chỉ không nằm trong allowlist"
+    },
+    {
+      "layer": "static",
+      "invariant": "operation",
+      "risk": "WARN",
+      "message": "delegatecall lồng trong multiSend (tầng 1) tới 0xdae1519a42f1febac7ff0ec76197b5adb42d49e6 — địa chỉ không nằm trong allowlist"
+    },
+    {
+      "layer": "storage-diff",
+      "invariant": "slot 0x930908e537aae05adaaf22956a7d04bfdc9f2740acf1236842a2054c6b112022",
+      "risk": "WARN",
+      "before": "0x0",
+      "after": "0x1",
+      "message": "Slot ngoài layout đã biết bị ghi — có thể là cửa hậu (vd. approvedHashes cài sẵn cho giao dịch tương lai)"
+    },
+    {
+      "layer": "storage-diff",
+      "invariant": "slot 0xbee37ff607f863a2951f35259d842661c35695e639ae12764bb20eb76020f90d",
+      "risk": "WARN",
+      "before": "0x0",
+      "after": "0x1",
+      "message": "Slot ngoài layout đã biết bị ghi — có thể là cửa hậu (vd. approvedHashes cài sẵn cho giao dịch tương lai)"
+    },
+    {
+      "layer": "consequence",
+      "invariant": "TAKEOVER_WITHOUT_SIGNATURES",
+      "risk": "CRITICAL",
+      "message": "Kẻ tấn công tự thêm mình làm owner (threshold=1) không cần ai ký"
+    }
+  ],
+  "touched": [
+    {
+      "slot": 66505951758984196161731699461857994171970878282531447984761250359863950778402,
+      "before": 0,
+      "after": 1,
+      "label": "UNKNOWN(0x930908e537…)"
+    },
+    {
+      "slot": 86341398669297596986052528989226757558595563340509201361464750159509124610317,
+      "before": 0,
+      "after": 1,
+      "label": "UNKNOWN(0xbee37ff607…)"
+    }
+  ],
+  "moves": [],
+  "conseq": [
+    {
+      "check": "drain",
+      "consequence": "NONE",
+      "status": 0,
+      "drained_eth": 0.0
+    },
+    {
+      "check": "backdoor",
+      "planted": [
+        "0x4fA667660A0F03fdab0497052BC23a46B89171A1",
+        "0x6bE861E9495780dfFfb15875EFB4aa7A3234f40a"
+      ],
+      "threshold": 2,
+      "safe_tx_hash": "0x668306cd0af2faf4d1bd02ed2eb1fa8dab33c8c3271bb3dde01416b948a69604",
+      "consequence": "TAKEOVER_WITHOUT_SIGNATURES",
+      "status": 1,
+      "owners_after": [
+        "0x167165C3e4b9B53cE8F96Ec9BA782aDA91deBF4d",
+        "0x4fA667660A0F03fdab0497052BC23a46B89171A1",
+        "0x6bE861E9495780dfFfb15875EFB4aa7A3234f40a",
+        "0xB1A96Bae376397E18267a9CC657CC83ed05219f2"
+      ],
+      "threshold_after": 1
+    }
+  ]
+}

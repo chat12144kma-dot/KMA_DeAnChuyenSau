@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "label": "S1 Hợp lệ: gọi rỗng tới owner #2",
+    "kind": "benign",
+    "to": "0x6bE861E9495780dfFfb15875EFB4aa7A3234f40a",
+    "data": "0x",
+    "operation": 0
+  },
+  "tx_verdict": "PASS",
+  "env_untrusted": false,
+  "xcheck_error": null,
+  "rpc": "http://localhost:8545",
+  "witnesses": [],
+  "anchors": [
+    "https://eth-sepolia.g.alchemy.com/…",
+    "https://sepolia.gateway.tenderly.co"
+  ],
+  "safe": "0xb0A42015E7e24AA643704998fB491BD03CB50737",
+  "safe_tx_hash": "0xa10f863b266accaa5513e0d86a00eeb339b29e824e84762fc718be3753f21ee4",
+  "layers": {
+    "static": false,
+    "invariants": false,
+    "diff": false,
+    "asset": false,
+    "conseq": false,
+    "xcheck": false
+  },
+  "findings": [],
+  "touched": [],
+  "moves": [],
+  "conseq": [
+    {
+      "check": "drain",
+      "consequence": "NONE",
+      "status": 0,
+      "drained_eth": 0.0
+    },
+    {
+      "check": "backdoor",
+      "planted": [],
+      "threshold": 2,
+      "safe_tx_hash": "0x668306cd0af2faf4d1bd02ed2eb1fa8dab33c8c3271bb3dde01416b948a69604",
+      "consequence": "NONE"
+    }
+  ]
+}
