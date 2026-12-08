@@ -28,7 +28,7 @@ API_BASE = "https://api.safe.global/tx-service/eth/api/v2"
 DATA_DIR = Path(__file__).parent / "data"
 SAFES_FILE = DATA_DIR / "safes.txt"
 OUT_FILE = DATA_DIR / "real_txs.json"
-SLEEP = 0.3          # giới hạn mặc định của Safe API là 5 request/giây
+SLEEP = 0.3
 
 
 def _clean(v: str) -> str:
@@ -60,7 +60,6 @@ def fetch_safe_txs(safe: str, api_key: str, limit: int) -> list[dict]:
                 "value": int(t.get("value") or 0),
                 "data": t.get("data") or "0x",
                 "operation": int(t.get("operation") or 0),
-                # tham số refund — cần để safeTxHash tính lại trùng với hash thật
                 "safeTxGas": int(t.get("safeTxGas") or 0),
                 "baseGas": int(t.get("baseGas") or 0),
                 "gasPrice": int(t.get("gasPrice") or 0),
@@ -69,7 +68,7 @@ def fetch_safe_txs(safe: str, api_key: str, limit: int) -> list[dict]:
                 "blockNumber": int(t["blockNumber"]),
                 "transactionHash": t.get("transactionHash"),
                 "safeTxHash": t.get("safeTxHash"),
-                "method": decoded.get("method"),        # để phân loại kết quả sau này
+                "method": decoded.get("method"),
             })
             if len(out) >= limit:
                 break

@@ -1,3 +1,4 @@
+import os
 """
 main.py — Chạy bộ kịch bản qua 4 lớp (tĩnh, bất biến, diff storage, hậu quả),
 so sánh với baseline theo mẫu và phân tích đóng góp từng lớp (ablation).
@@ -25,7 +26,6 @@ LAYERS = [("static", "Tĩnh"), ("invariants", "Bất biến"), ("diff", "Diff"),
           ("combined", "Kết hợp"), ("block", "Chặn"),
           ("base", "Theo mẫu"), ("base2", "Thực tế")]
 
-# Mức rủi ro cho từng loại hậu quả (NONE = không có hậu quả → không thành finding)
 CONSEQ_RISK = {
     "FUNDS_DRAINED": ("CRITICAL", "Kẻ tấn công rút được {drained_eth} ETH mà không cần chữ ký"),
     "SAFE_BRICKED": ("CRITICAL", "Proxy không còn trả lời ABI Safe — owners mất quyền điều khiển"),
@@ -45,8 +45,6 @@ def build_scenarios(w3: Web3, env: dict) -> list[dict]:
     safe, mal = cs(env["SAFE_ADDRESS"]), cs(env["MALICIOUS_IMPL"])
     attacker, sleeper = cs(env["ATTACKER"]), cs(env["SLEEPER_IMPL"])
 
-    # S6: cài approvedHashes cho đủ `threshold` owner, đúng hash của giao dịch
-    # chiếm quyền ở nonce n+1 (ngay sau chính giao dịch S6) — qua MultiSend.
     s = _safe(w3, safe)
     n = s.functions.nonce().call()
     owners, thr = s.functions.getOwners().call(), s.functions.getThreshold().call()
@@ -55,7 +53,7 @@ def build_scenarios(w3: Web3, env: dict) -> list[dict]:
 
     scenarios = [
         {"label": "S1 Hợp lệ: gọi rỗng tới owner #2", "kind": "benign",
-         "to": cs("0x70997970C51812dc3A010C7d01b50e0d17dc79C8"), "data": "0x", "operation": 0},
+         "to": cs(env.get("BENIGN_S1_TO", "0x70997970C51812dc3A010C7d01b50e0d17dc79C8")), "data": "0x", "operation": 0},
         {"label": "S2 Bybit: delegatecall transfer() ngụy trang", "kind": "attack",
          "to": mal, "operation": 1,
          "data": calldata("transfer(address,uint256)", ["address", "uint256"], [mal, 0])},
@@ -97,7 +95,6 @@ def build_scenarios(w3: Web3, env: dict) -> list[dict]:
     return scenarios
 
 
-
 def consequence_findings(results: list[dict]) -> list[dict]:
     """Chuyển kết quả consequences.py thành finding cùng định dạng với checker."""
     out = []
@@ -128,14 +125,12 @@ def xcheck_states(primary: dict, witnesses: list[dict], when: str) -> list[dict]
                                        f"{ws['rpc']} → {ws[f]}"})
     return out
 
-# Thư viện chính thức của Safe mà người dùng thật delegatecall hằng ngày.
-# Có thể ghi đè bằng biến môi trường DELEGATECALL_ALLOWLIST.
 DEFAULT_ALLOWLIST = [
-    "0x8D29bE29923b68abfDD21e541b9374737B49cdAD",  # MultiSend v1.1.1
-    "0xA238CBeb142c10Ef7Ad8442C6D1f9E89e07e7761",  # MultiSend v1.3.0
-    "0x40A2aCCbd92BCA938b02010E17A5b8929b49130D",  # MultiSendCallOnly v1.3.0
-    "0x38869bf66a61cF6bDB996A6aE40D5853Fd43B526",  # MultiSend v1.4.1
-    "0x9641d764fc13c8B624c04430C7356C1C7C8102e2",  # MultiSendCallOnly v1.4.1
+    "0x8D29bE29923b68abfDD21e541b9374737B49cdAD",
+    "0xA238CBeb142c10Ef7Ad8442C6D1f9E89e07e7761",
+    "0x40A2aCCbd92BCA938b02010E17A5b8929b49130D",
+    "0x38869bf66a61cF6bDB996A6aE40D5853Fd43B526",
+    "0x9641d764fc13c8B624c04430C7356C1C7C8102e2",
 ]
 APPROVED_HASHES_SLOT = 8
 
@@ -211,19 +206,15 @@ def run_scenario(w3, rpc, safe, attacker, sc, allowlist, witnesses=(), anchors=(
                                **sc.get("refund", {}))
         after = read_state(rpc, safe)
         eth_after = w3.eth.get_balance(safe_cs)
-        changes = trace_safe_storage(w3, res["tx_hash"], safe)  # phải trace TRƯỚC khi revert
+        changes = trace_safe_storage(w3, res["tx_hash"], safe)
         if res["status"] == 1:
-            # đọc sự kiện token TRƯỚC khi revert (receipt còn tồn tại)
             asset_f, moves = asset_checks(w3, res["tx_hash"], safe)
             if eth_after < eth_before:
                 moves.insert(0, f"Safe chuyển đi {(eth_before - eth_after) / 10**18} ETH")
-            # mỗi phép thử tự snapshot/revert lồng bên trong snapshot của kịch bản
             conseq = run_consequence_checks(w3, safe, attacker)
     finally:
         revert(w3, snap)
-    # (a) Neo vào chain thật: chỉ so trạng thái TRƯỚC (giao dịch chưa tồn tại trên chain)
     xcheck_f += xcheck_states(before, [read_state_retry(r, safe) for r in anchors], "trước, chain thật")
-    # (b) Nhân chứng tự mô phỏng trên fork riêng → so trước / sau / status / trace
     for r in witnesses:
         wr = witness_simulate(r, safe, sc)
         xcheck_f += xcheck_states(before, [wr["before"]], "trước")
@@ -267,11 +258,9 @@ if __name__ == "__main__":
     attacker = Web3.to_checksum_address(env["ATTACKER"])
     allowlist = [a.strip() for a in os.getenv("DELEGATECALL_ALLOWLIST", "").split(",") if a.strip()]
     allowlist = allowlist or DEFAULT_ALLOWLIST
-    # RPC nhân chứng độc lập để đối chiếu (bỏ qua nếu trùng RPC chính)
     witnesses = [r.strip() for r in os.getenv("RPC_WITNESSES", "").split(",")
                  if r.strip() and r.strip() != rpc]
     anchors = [r.strip() for r in os.getenv("RPC_ANCHORS", "").split(",") if r.strip()]
-    # ONLY="S2,S7" -> chỉ chạy các kịch bản được liệt kê (tiện khi demo); để trống = chạy S1–S9
     only = {s.strip().upper() for s in os.getenv("ONLY", "").split(",") if s.strip()}
     print(f"RPC chính: {rpc}   |   witness: {witnesses or '(không có)'}   |   anchor: {anchors or '(không có)'}")
 
@@ -294,8 +283,6 @@ if __name__ == "__main__":
         print(f"  [Đối chứng theo mẫu] {base}: {reason}")
         print(f"  [Đối chứng thực tế]  {base2}: {reason2}")
 
-        # Tách 2 kết luận: (1) giao dịch có độc hại không — chỉ dựa trên các lớp
-        # phân tích giao dịch; (2) môi trường (RPC) có đáng tin không — lớp đối chiếu.
         tx_findings = [f for f in out["findings"] if f["layer"] != "xcheck"]
         tx_verdict = verdict(tx_findings)
         env_bad = out["layers"]["xcheck"]

@@ -8,7 +8,7 @@ ZERO = "0x0000000000000000000000000000000000000000"
 BLOCKING = ("CRITICAL", "HIGH")
 
 
-MULTISEND_SELECTOR = "0x8d80ff0a"  # multiSend(bytes)
+MULTISEND_SELECTOR = "0x8d80ff0a"
 
 
 def unpack_multisend(data: str) -> list[dict]:

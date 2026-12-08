@@ -109,7 +109,6 @@ def simulate_safe_tx(w3: Web3, safe_address: str, to: str, data: str = "0x",
     for o in signers:
         _impersonate(w3, o)
     try:
-        # Mỗi owner "ký" bằng approveHash
         for o in signers:
             h = safe.functions.approveHash(safe_tx_hash).transact({"from": o, "gas": 100_000})
             w3.eth.wait_for_transaction_receipt(h)
@@ -139,7 +138,6 @@ if __name__ == "__main__":
     safe_addr = env["SAFE_ADDRESS"]
     mal = Web3.to_checksum_address(env["MALICIOUS_IMPL"])
 
-    # Payload ngụy trang: transfer(MaliciousImpl, 0) — selector giống ERC-20 transfer
     attack_data = "0xa9059cbb" + encode(["address", "uint256"], [mal, 0]).hex()
 
     scenarios = [

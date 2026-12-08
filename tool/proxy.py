@@ -27,7 +27,6 @@ from state_reader import load_env
 
 env = load_env()
 UPSTREAM = os.getenv("UPSTREAM_RPC", "http://127.0.0.1:8545")
-# Không đi qua proxy hệ thống (http_proxy...) khi gọi Anvil cục bộ
 _opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 PORT = int(os.getenv("PROXY_PORT", "8546"))
 SAFE = env["SAFE_ADDRESS"].lower()
@@ -77,7 +76,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             req = json.loads(body)
             resp = forward(body)
-            if isinstance(req, list):                   # batch request
+            if isinstance(req, list):
                 resp = [tamper(q, r) for q, r in zip(req, resp)]
             else:
                 resp = tamper(req, resp)
@@ -93,7 +92,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(out)
 
-    def log_message(self, *args):                       # tắt log mặc định cho gọn
+    def log_message(self, *args):
         pass
 
 

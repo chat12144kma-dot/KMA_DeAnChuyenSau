@@ -43,7 +43,6 @@ ADMIN_METHODS = {"addOwnerWithThreshold", "removeOwner", "swapOwner", "changeThr
 CONTROL_INVARIANTS = {"masterCopy", "owners", "threshold", "modules", "guard", "fallbackHandler"}
 
 
-
 def _clean(v: str) -> str:
     return (v or "").strip().strip('"').strip("'")
 
@@ -159,7 +158,6 @@ if __name__ == "__main__":
         summary(done, allowlist)
         sys.exit(0)
     if "--redo" in sys.argv:
-        # Chạy lại các giao dịch có vấn đề: thường mà bị gắn cờ, nonce lệch, lỗi, revert
         bad = [k for k, r in done.items()
                if "error" in r or r.get("status") != 1 or not r.get("nonce_match")
                or (r.get("category") == "thường" and r.get("verdict") != "PASS")]
@@ -208,6 +206,6 @@ if __name__ == "__main__":
             print(f"{tag} LỖI {rec['error'][:80]}")
         done[tx["safeTxHash"]] = rec
         save(done)
-        time.sleep(1)               # nhẹ tay với Alchemy (tránh 429)
+        time.sleep(1)
 
     summary(done, allowlist)
